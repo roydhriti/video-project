@@ -1,0 +1,22 @@
+import { Module } from "@nestjs/common";
+import { FileController } from "./file.controller";
+import { FileService } from "./file.service";
+import { MongooseModule } from "@nestjs/mongoose";
+import { File, FileSchema } from "./schema/file.schema";
+import { VideoProcessingService } from "../interceptors/videoProcessing.service";
+
+
+
+@Module({
+
+    imports: [
+        MongooseModule.forFeature([
+        { name: File.name, schema: FileSchema },
+        ]),
+    ],
+    
+    controllers: [FileController],
+    providers: [FileService,VideoProcessingService]
+})
+
+export class FileModule {}
